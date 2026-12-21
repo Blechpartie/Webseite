@@ -1,7 +1,7 @@
 // Liefert die Blechpartie-Auftritte aus Konzertmeister: GET /api/termine
 // Der private Kalender-Link steht nur in der Netlify-Umgebungsvariable
 // KONZERTMEISTER_ICAL_URL und wird nie an Besucher ausgeliefert.
-import { blechpartieTermine } from '../lib/konzertmeister.mjs';
+import { blechpartieTermine, statistik } from '../lib/konzertmeister.mjs';
 
 export default async () => {
   const url = process.env.KONZERTMEISTER_ICAL_URL;
@@ -10,7 +10,10 @@ export default async () => {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      termine = blechpartieTermine(await res.text());
+      const ics = await res.text();
+      termine = blechpartieTermine(ics);
+      const st = statistik(ics);
+      console.log(`Konzertmeister: ${st.gesamt} Termine im Kalender, Gruppe nach Terminart: ${JSON.stringify(st.arten)}, übernommen: ${termine.length}`);
     } catch (err) {
       console.error('Konzertmeister-Abruf fehlgeschlagen:', err.message);
     }
