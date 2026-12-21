@@ -81,15 +81,21 @@ function gruppe(e) {
   return ((summary.match(/\(([^()]*)\)\s*$/) || [])[1] || '').toLowerCase();
 }
 
-// Zählt Termine der Gruppe nach Terminart – nur für die Logs, ohne Inhalte
+// Zählt Termine nach Gruppe und Terminart – nur für die Logs, ohne Inhalte
 export function statistik(icsText) {
   const events = parseIcs(icsText);
-  const arten = {};
-  for (const e of events.filter((x) => gruppe(x).includes(FILTER))) {
+  const gruppen = {};
+  for (const e of events) {
+    const g = gruppe(e) || '(ohne gruppe)';
     const art = terminart(e) || '(leer)';
-    arten[art] = (arten[art] || 0) + 1;
+    gruppen[g] ??= {};
+    gruppen[g][art] = (gruppen[g][art] || 0) + 1;
   }
-  return { gesamt: events.length, arten };
+  // Vorübergehend: wo landen die Termine auf der Schaumberg-Alm?
+  const suche = events
+    .filter((e) => /schaumberg/i.test((e.SUMMARY?.value || '') + (e.LOCATION?.value || '')))
+    .map((e) => ({ datum: e.DTSTART?.value, gruppe: gruppe(e), art: terminart(e), status: e.STATUS?.value }));
+  return { gesamt: events.length, gruppen, suche };
 }
 
 export function blechpartieTermine(icsText) {

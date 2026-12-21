@@ -13,7 +13,7 @@ export default async () => {
       const ics = await res.text();
       termine = blechpartieTermine(ics);
       const st = statistik(ics);
-      console.log(`Konzertmeister: ${st.gesamt} Termine im Kalender, Gruppe nach Terminart: ${JSON.stringify(st.arten)}, übernommen: ${termine.length}`);
+      console.log(`Konzertmeister: ${st.gesamt} Termine im Kalender, nach Gruppe und Terminart: ${JSON.stringify(st.gruppen)}, übernommen: ${termine.length}, Schaumberg: ${JSON.stringify(st.suche)}`);
     } catch (err) {
       console.error('Konzertmeister-Abruf fehlgeschlagen:', err.message);
     }
