@@ -48,12 +48,12 @@
   </script>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lobster-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=dev">
+  <script src="js/main.js?v=dev" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -85,6 +85,7 @@
             <a href="#kontakt" class="btn btn-light">Jetzt anfragen</a>
             <a href="#termine" class="btn btn-ghost">Nächste Auftritte</a>
           </div>
+          <a class="hero-instagram" href="https://www.instagram.com/blechpartie/" rel="noopener" target="_blank"><span class="ig-icon"><img src="/img/instagram.webp" alt="" width="20" height="20"></span><span>Folgt uns auf Instagram @blechpartie</span></a>
         </div>
         <div class="hero-image">
           <img src="img/hero.webp" alt="Gruppenfoto der Blechpartie in Tracht im Gewölbe eines Wirtshauses" width="900" height="900" fetchpriority="high">
@@ -234,10 +235,10 @@
           <h2 class="section-title">Kontakt &amp; Buchung</h2>
           <p>Wir machen euer Fest unvergesslich – ob Frühschoppen, Oktoberfest, Firmenfeier, Stadtfest, Hochzeit, Festival oder Musikantentreffen. Schreibt uns, wir melden uns schnellstmöglich mit einem unverbindlichen Angebot.</p>
           <ul class="contact-list">
-            <li><span aria-hidden="true">☺</span> Ansprechpartner: Tim Hoff</li>
-            <li><span aria-hidden="true">✆</span> <a href="tel:+4915204761148">+49 152 04761148</a></li>
-            <li><span aria-hidden="true">✉</span> <a href="mailto:info@blechpartie.de">info@blechpartie.de</a></li>
-            <li><span aria-hidden="true">◎</span> <a href="https://www.instagram.com/blechpartie/" rel="noopener" target="_blank">@blechpartie</a></li>
+            <li><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Ansprechpartner: Tim Hoff</span></li>
+            <li><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><a href="tel:+4915204761148">+49 152 04761148</a></li>
+            <li><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@blechpartie.de">info@blechpartie.de</a></li>
+            <li><span class="ig-icon ig-icon-small"><img src="/img/instagram.webp" alt="" width="16" height="16"></span><a href="https://www.instagram.com/blechpartie/" rel="noopener" target="_blank">@blechpartie</a></li>
           </ul>
         </div>
 
@@ -275,7 +276,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© <span id="year">2026</span> Blechpartie – Das Original</p>
-      <nav><a href="https://www.instagram.com/blechpartie/" rel="noopener" target="_blank">Instagram</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <a class="footer-social" href="https://www.instagram.com/blechpartie/" rel="noopener" target="_blank" aria-label="Blechpartie auf Instagram"><span class="ig-icon"><img src="/img/instagram.webp" alt="" width="22" height="22"></span><span>@blechpartie</span></a>
+      <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
   </footer>
 </body>

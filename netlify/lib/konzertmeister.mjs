@@ -68,16 +68,36 @@ function cleanTitle(s) {
     .trim();
 }
 
+// Terminart = erstes Wort der Beschreibung („Auftritt - Details …“,
+// „Auftritt\nTreffpunkt …“). Zeilenumbrüche werden beim Entschlüsseln zu
+// Leerzeichen, daher nur das erste Wort vergleichen.
+function terminart(e) {
+  const text = e.DESCRIPTION ? unescape(e.DESCRIPTION.value) : '';
+  return (text.match(/^[\p{L}]+/u) || [''])[0].toLowerCase();
+}
+
+function gruppe(e) {
+  const summary = e.SUMMARY ? unescape(e.SUMMARY.value) : '';
+  return ((summary.match(/\(([^()]*)\)\s*$/) || [])[1] || '').toLowerCase();
+}
+
+// Zählt Termine der Gruppe nach Terminart – nur für die Logs, ohne Inhalte
+export function statistik(icsText) {
+  const events = parseIcs(icsText);
+  const arten = {};
+  for (const e of events.filter((x) => gruppe(x).includes(FILTER))) {
+    const art = terminart(e) || '(leer)';
+    arten[art] = (arten[art] || 0) + 1;
+  }
+  return { gesamt: events.length, arten };
+}
+
 export function blechpartieTermine(icsText) {
   return parseIcs(icsText)
     .filter((e) => {
       if (e.STATUS && /CANCELLED/i.test(e.STATUS.value)) return false;
-      const summary = e.SUMMARY ? unescape(e.SUMMARY.value) : '';
-      const gruppe = (summary.match(/\(([^()]*)\)\s*$/) || [])[1] || '';
-      if (!gruppe.toLowerCase().includes(FILTER)) return false;
-      // Terminart = erstes Wort der Beschreibung („Auftritt - Details …“)
-      const art = (e.DESCRIPTION ? unescape(e.DESCRIPTION.value) : '').split(/\s+-\s+|\n/)[0].trim().toLowerCase();
-      return TYPEN.includes(art);
+      if (!gruppe(e).includes(FILTER)) return false;
+      return TYPEN.includes(terminart(e));
     })
     .map((e) => {
       const start = parts(toDate(e.DTSTART));
